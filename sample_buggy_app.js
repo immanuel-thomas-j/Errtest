@@ -12,6 +12,7 @@ function processTransaction(transaction) {
   console.log("Processing transaction...");
 
   // ⚠️ BUG HERE: Direct property access without null validation!
+  if (!transaction) return { status: "error", message: "Missing payload" };
   // If transaction payload is missing, throws:
   // TypeError: Cannot read property 'amount' of undefined at processTransaction (/app/src/payment/processor.js:15:28)
   if (!transaction) {
