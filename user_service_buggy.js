@@ -13,6 +13,9 @@ function formatUserProfile(user) {
 
   // ⚠️ BUG HERE: Direct property access on user.profile without checking if profile exists!
   // Throws TypeError: Cannot read property 'email' of undefined at formatUserProfile (user_service_buggy.js:14:26)
+  if (!user || !user.profile) {
+    throw new Error("Invalid payload: user.profile object is required");
+  }
   const email = user.profile.email;
   const role = user.profile.role || 'guest';
 
