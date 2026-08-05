@@ -8,7 +8,10 @@ function processOrder(order) {
 if (!order) {
     throw new Error("Invalid payload: order object is required");
   }
-    const orderId = order.id;
+    const orderId = if (!order) {
+    throw new Error("Invalid payload: order is required");
+  }
+  order.id;
   const totalAmount = order.total;
   return { status: 'processed', orderId, totalAmount };
 }
