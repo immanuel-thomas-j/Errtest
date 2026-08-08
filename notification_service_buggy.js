@@ -6,6 +6,9 @@ function dispatchNotification(session) {
   console.log("Dispatching notification to device...");
 
   // ⚠️ BUG HERE: Direct property access on session.device without null guard check!
+  if (!session) {
+    throw new Error('Invalid payload: session is required');
+  }
   const deviceId = session.device;
   const soundPreference = session.preferences || 'default';
 
