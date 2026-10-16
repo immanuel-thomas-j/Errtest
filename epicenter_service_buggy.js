@@ -5,7 +5,10 @@
 function processEpiCenterData(payload) {
   console.log("Processing EpiCenter telemetry payload...");
 
-  // ⚠️ BUG HERE: Direct property access on payload.data without null guard check!
+  // ⚠️ BUG HERE: Direct property access on if (!payload) {
+    throw new Error("Invalid payload: payload object is required");
+  }
+  payload.data without null guard check!
   const sensorData = payload.data;
   const seismicLevel = payload.level || 'nominal';
 
